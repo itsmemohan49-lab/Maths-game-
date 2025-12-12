@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Maths Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f2f2f2;
+      padding-top: 50px;
+    }
+    #game-box {
+      background: white;
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 100px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="game-box">
+    <h2>Maths Quiz Game</h2>
+
+    <p id="question">Press Start</p>
+
+    <input type="number" id="answer" placeholder="Your answer">
+
+    <br><br>
+
+    <button onclick="checkAnswer()">Submit</button>
+    <button onclick="startGame()">Start</button>
+
+    <p id="result"></p>
+    <p id="score">Score: 0</p>
+  </div>
+
+<script>
+let num1, num2, correctAnswer;
+let score = 0;
+
+function startGame() {
+  num1 = Math.floor(Math.random() * 10) + 1;
+  num2 = Math.floor(Math.random() * 10) + 1;
+
+  correctAnswer = num1 + num2;
+
+  document.getElementById("question").textContent =
+    `What is ${num1} + ${num2}?`;
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("answer").value = "";
+}
+
+function checkAnswer() {
+  let userAnswer = document.getElementById("answer").value;
+
+  if (userAnswer == correctAnswer) {
+    document.getElementById("result").textContent = "Correct!";
+    score++;
+  } else {
+    document.getElementById("result").textContent =
+      `Wrong! Correct answer is ${correctAnswer}`;
+  }
+
+  document.getElementById("score").textContent = "Score: " + score;
+
+  startGame(); // Next question
+}
+</script>
+
+</body>
+</html>
